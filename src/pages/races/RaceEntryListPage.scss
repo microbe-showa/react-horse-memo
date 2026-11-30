@@ -1,0 +1,162 @@
+.race-entry-list-page {
+  padding: 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #0d6efd;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+
+  &__error {
+    color: #dc3545;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  &__table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #dee2e6;
+      vertical-align: middle;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    th:nth-child(1),
+    td:nth-child(1) {
+      width: 54px;
+    }
+
+    th:nth-child(2),
+    td:nth-child(2) {
+      width: 54px;
+    }
+
+    th:nth-child(3),
+    td:nth-child(3) {
+      width: 62px;
+    }
+
+    th:nth-child(4),
+    td:nth-child(4) {
+      width: 180px;
+    }
+
+    th:nth-child(5),
+    td:nth-child(5) {
+      width: 70px;
+      text-align: center;
+    }
+
+    th:nth-child(6),
+    td:nth-child(6) {
+      width: 70px;
+    }
+
+    th:nth-child(7),
+    td:nth-child(7) {
+      width: 300px;
+    }
+
+    th:nth-child(8),
+    td:nth-child(8) {
+      width: auto;
+    }
+
+    select,
+    input {
+      width: 100%;
+      min-width: 0;
+      height: 34px;
+      padding: 4px 6px;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    th:nth-child(-n + 3) select {
+      padding: 4px 0 4px 3px;
+      font-size: 13px;
+    }
+
+  }
+
+  &__row {
+    cursor: pointer;
+
+    &:hover {
+      background: #eef7ff;
+    }
+  }
+
+  &__horse-name {
+    color: #0d6efd;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+
+  &__color-select {
+    padding: 0;
+    font-weight: 700;
+  }
+
+  &__race-comment-input {
+    width: 100%;
+  }
+
+  &__horse-memo {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__empty {
+    text-align: center;
+    color: #6c757d;
+    padding: 24px;
+  }
+
+  &__grade-select {
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+}

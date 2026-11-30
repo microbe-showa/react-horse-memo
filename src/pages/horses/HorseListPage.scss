@@ -1,0 +1,304 @@
+.horse-list-page {
+  padding: 24px;
+  min-height: 100vh;
+  background: #f7f9fc;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+    }
+  }
+
+  &__header-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 28px;
+    color: #1f2937;
+  }
+
+  &__action-button,
+  &__search-button {
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  &__search-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  &__search-input {
+    width: 320px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+  }
+
+  &__checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #374151;
+    font-size: 14px;
+  }
+
+  &__message {
+    margin: 12px 0;
+    color: #374151;
+  }
+
+  &__message--error {
+    color: #dc2626;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    thead {
+      background: #eaf2ff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fbff;
+    }
+
+    tbody tr:hover {
+      background: #eef6ff;
+    }
+  }
+
+  &__row {
+    cursor: pointer;
+  }
+
+  &__empty {
+    text-align: center;
+    color: #6b7280;
+  }
+}
+
+.horse-list-page__modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.horse-list-page__modal {
+  width: 520px;
+  max-width: calc(100vw - 32px);
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.horse-list-page__modal h2,
+.horse-list-page__modal h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.horse-list-page__modal-horse-name {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.horse-list-page__modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.horse-list-page__modal-race-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.horse-list-page__modal-race-item input {
+  margin: 0;
+}
+
+.horse-list-page__modal-empty {
+  margin: 0 0 12px;
+  color: #666;
+}
+
+.horse-list-page__modal-error {
+  color: #dc3545;
+  margin: 0 0 12px;
+}
+
+.horse-list-page__modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.horse-list-page__modal-actions button {
+  height: 38px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.horse-list-page__modal-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.horse-list-page__modal-select {
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.horse-list-page__modal {
+  width: 640px;
+  padding: 28px 32px;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.horse-list-page__modal h3 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.horse-list-page__modal-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  border: 1px solid #cfd8e3;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.horse-list-page__modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.horse-list-page__modal-actions button {
+  min-width: 110px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.horse-list-page__modal-actions button:first-child {
+  background: #0d6efd;
+  color: #fff;
+  border: none;
+}
+
+.horse-list-page__modal-actions button:last-child {
+  background: #f1f3f5;
+  color: #333;
+  border: 1px solid #ced4da;
+}
+
+.horse-list-page__modal-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* 横並びコンテナ */
+.horse-list-page__modal-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* セレクト */
+.horse-list-page__modal-select {
+  flex: 1;
+  height: 42px;
+  padding: 0 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* ボタン共通 */
+.horse-list-page__modal-row button {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* 登録ボタン */
+.horse-list-page__modal-row button:first-of-type {
+  background: #0d6efd;
+  color: #fff;
+  border: none;
+}
+
+/* 閉じるボタン */
+.horse-list-page__modal-row button:last-of-type {
+  background: #eee;
+  border: 1px solid #ccc;
+}

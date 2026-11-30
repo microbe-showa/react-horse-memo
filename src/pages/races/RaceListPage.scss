@@ -1,0 +1,246 @@
+.race-list-page {
+  padding: 32px 40px;
+  background-color: #ffffff;
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+
+    h1 {
+      margin: 0;
+      font-size: 40px;
+      font-weight: 700;
+      color: #222222;
+      white-space: nowrap;
+    }
+  }
+
+  &__header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+  }
+
+  &__primary-button,
+  &__secondary-button {
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    box-sizing: border-box;
+    white-space: nowrap;
+  }
+
+  &__primary-button {
+    border: 1px solid #1677ff;
+    background-color: #1677ff;
+    color: #ffffff;
+
+    &:hover {
+      background-color: #4096ff;
+      border-color: #4096ff;
+    }
+  }
+
+  &__secondary-button {
+    border: 1px solid #d9d9d9;
+    background-color: #ffffff;
+    color: #333333;
+
+    &:hover {
+      border-color: #4096ff;
+      color: #4096ff;
+    }
+  }
+
+  &__search-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__search-label {
+    font-size: 16px;
+    color: #333333;
+    white-space: nowrap;
+  }
+
+  &__search-input {
+    width: 320px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+
+    &:focus {
+      border-color: #4096ff;
+    }
+  }
+
+  &__error {
+    margin: 0 0 16px;
+    color: #ff4d4f;
+    font-size: 15px;
+  }
+
+  &__table-wrapper {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    thead {
+      th {
+        padding: 14px 12px;
+        border-bottom: 1px solid #e5e5e5;
+        text-align: left;
+        font-size: 16px;
+        font-weight: 700;
+        color: #222222;
+        background-color: #ffffff;
+      }
+    }
+
+    tbody {
+      td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #eeeeee;
+        font-size: 15px;
+        color: #333333;
+        vertical-align: middle;
+      }
+    }
+
+    th:nth-child(1),
+    td:nth-child(1) {
+      width: 115px;
+    }
+
+    th:nth-child(2),
+    td:nth-child(2) {
+      width: 250px;
+    }
+
+    th:nth-child(3),
+    td:nth-child(3) {
+      width: 90px;
+    }
+
+    th:nth-child(4),
+    td:nth-child(4) {
+      width: 60px;
+    }
+
+    th:nth-child(5),
+    td:nth-child(5) {
+      width: 70px;
+    }
+
+    th:nth-child(7),
+    td:nth-child(7) {
+      width: 120px;
+      text-align: center;
+    }
+  }
+
+  &__row {
+    cursor: pointer;
+
+    &:hover {
+      background-color: #d9fffb;
+    }
+  }
+
+  &__race-name {
+    color: #1677ff;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  &__comment {
+    display: inline-block;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  &__entry-button {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid #bfbfbf;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      border-color: #4096ff;
+      color: #4096ff;
+    }
+  }
+
+  &__empty {
+    text-align: center;
+    color: #999999;
+    padding: 24px 0;
+  }
+
+  &__row--profit > td {
+    background-color: #ffb3b3;
+  }
+
+  &__row--loss > td {
+    background-color: #e5efff;
+  }
+
+  @media (max-width: 800px) {
+    padding: 24px 20px;
+
+    &__header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__header-actions {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    &__toolbar {
+      justify-content: flex-start;
+    }
+
+    &__search-area {
+      width: 100%;
+    }
+
+    &__search-input {
+      width: 100%;
+    }
+
+  }
+}
