@@ -1,4 +1,4 @@
-import type { RaceApiResponse, RaceEntryHorseInfoResponse, RegistRaceRequest } from "../types/race";
+import type { RaceApiResponse, RaceEntryHorseInfoResponse, RegistRaceRequest, HorseBulkSearchResponse } from "../types/race";
 
 const RACES_API_PATH = '/api/races'
 
@@ -146,4 +146,30 @@ export async function updateRaceEntryDetailApi (
         throw new Error("出走馬情報の更新に失敗しました。");
     }
 
+}
+
+export const fetchHorsesByNames = async (
+    horseNames: string[]
+): Promise<HorseBulkSearchResponse[]> => {
+
+    const response = await fetch(
+        "http://localhost:3000/api/horses/bulk-search",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                horseNames,
+            }),
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            "競走馬情報の一括取得に失敗しました。"
+        );
+    }
+
+    return response.json();
 }

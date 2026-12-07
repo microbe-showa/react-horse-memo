@@ -14,8 +14,10 @@ export const sireToGrandsireMap: Record<string, string> = {
   'ヘンリーバローズ': 'ディープインパクト',
   'フィエールマン':'ディープインパクト',
   'アルアイン': 'ディープインパクト',
+  'Saxon Warrior': 'ディープインパクト',
   'ゴールドシップ': 'ステイゴールド',
   'インディチャンプ': 'ステイゴールド',
+  'オルフェーヴル': 'ステイゴールド',
   'スワーヴリチャード': 'ハーツクライ',
   'シュヴァルグラン': 'ハーツクライ',
   'ハーツクライ': 'サンデーサイレンス',
@@ -44,6 +46,7 @@ export const sireToGrandsireMap: Record<string, string> = {
   'シスキン':'First Defence',
   'マクフィ':'Dubawi',
   'ベンバトル':'Dubawi',
+  'Too Darn Hot':'Dubawi',
   'デクラレーションオブウォー':'War Front',
   'アメリカンペイトリオット':'War Front',
   'フォーウィールドライブ':'American Pharoah',
@@ -63,6 +66,7 @@ export const sireToGrandsireMap: Record<string, string> = {
   'エスポワールシチー':'ゴールドアリュール',
   'カジノドライヴ':'Mineshaft',
   'タリスマニック':'Medaglia d\'Oro',
+  'エフフォーリア':'エピファネイア',
 }
 
 // ★ 父 → 父父 の自動入力を返す関数
@@ -84,6 +88,7 @@ export const ownerToBreederMap: Record<string, string> = {
   '野田みづき':'ノーザンファーム',
   '近藤旬子':'ノーザンファーム',
   '社台レースホース':'社台ファーム',
+  'ゴドルフィン':'ダーレー・ジャパン・ファーム',
 }
 
 // ★ 馬主 → 生産者 の自動入力を返す関数

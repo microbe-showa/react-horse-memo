@@ -48,3 +48,9 @@ export type RaceEntryHorseInfoResponse = {
     birthDate: string | null
     horseMemo: string | null
 }
+
+export interface HorseBulkSearchResponse {
+    horseId: number;
+    horseName: string;
+    horseMemo: string | null;
+}

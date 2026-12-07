@@ -8,6 +8,7 @@ import { RaceEntryListPage } from "../pages/races/RaceEntryListPage";
 import { HorseEditPage } from "../pages/horses/HorseEditPage";
 import { RaceEditPage } from "../pages/races/RaceEditPage";
 import { BalancePage } from "../pages/balance/BalancePage";
+import { RaceImportPage } from "../pages/races/RaceImportPage";
 
 export const router = createBrowserRouter([
   {
@@ -45,6 +46,10 @@ export const router = createBrowserRouter([
       {
         path: "/balance",
         element: <BalancePage />,
+      },
+      {
+        path: "races/import",
+        element: <RaceImportPage />,
       },
     ],
   },

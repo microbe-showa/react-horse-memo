@@ -813,6 +813,66 @@ app.get("/api/balance", async (req: Request, res: Response) => {
     }
 })
 
+/**
+ * 競走馬情報一括取得API
+ * POST /api/horses/bulk-search
+ */
+app.post("/api/horses/bulk-search", async (
+    req: Request,
+    res: Response
+) => {
+    try {
+        const { horseNames } = req.body;
+
+        if (
+            !Array.isArray(horseNames) ||
+            !horseNames.every(
+                (name) => typeof name === "string"
+            )
+        ) {
+            return res.status(400).json({
+                message: "馬名の指定が不正です。"
+            });
+        }
+
+        const names = Array.from(new Set(
+            horseNames.map((name: string) => name.trim()).filter((name: string) => name !== "")));
+
+        if (names.length === 0) {
+            return res.json([]);
+        }
+
+        const sql = `
+            SELECT
+                h.id AS "horseId",
+                h.name AS "horseName",
+                h.memo AS "horseMemo"
+            FROM
+                horse h
+            WHERE
+                h.name = ANY($1::text[])
+            AND
+                COALESCE(h.del_flg, 0) = 0
+            ORDER BY
+                h.name ASC
+        `;
+
+        const result = await pool.query(sql, [names]);
+
+        console.log("sql", sql);
+        console.log("parameter", [names]);
+
+        res.json(result.rows);
+
+    } catch (e: unknown) {
+        console.error(e);
+
+        res.status(500).json({
+            message: "競走馬情報の一括取得に失敗しました。"
+        });
+    }
+})
+
 const PORT = 3000
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`)

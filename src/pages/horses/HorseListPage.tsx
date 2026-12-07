@@ -158,6 +158,13 @@ export function HorseListPage() {
           <button
             type="button"
             className="horse-list-page__action-button"
+            onClick={() => navigate("/races/new")}
+          >
+            レース登録
+          </button>
+          <button
+            type="button"
+            className="horse-list-page__action-button"
             onClick={() => navigate("/races")}
           >
             レース一覧
@@ -165,9 +172,9 @@ export function HorseListPage() {
           <button
             type="button"
             className="horse-list-page__action-button"
-            onClick={() => navigate("/races/new")}
+            onClick={() => navigate("/races/import")}
           >
-            レース登録
+            出走馬取込
           </button>
           <button
             type="button"
