@@ -14,6 +14,7 @@ export const sireToGrandsireMap: Record<string, string> = {
   'ヘンリーバローズ': 'ディープインパクト',
   'フィエールマン':'ディープインパクト',
   'アルアイン': 'ディープインパクト',
+  'ダノンキングリー': 'ディープインパクト',
   'Saxon Warrior': 'ディープインパクト',
   'ゴールドシップ': 'ステイゴールド',
   'インディチャンプ': 'ステイゴールド',
@@ -34,8 +35,10 @@ export const sireToGrandsireMap: Record<string, string> = {
   'モーリス': 'スクリーンヒーロー',
   'スクリーンヒーロー': 'グラスワンダー',
   'エピファネイア': 'シンボリクリスエス',
+  'エフフォーリア':'エピファネイア',
   'イスラボニータ': 'フジキセキ',
   'バンドワゴン': 'ホワイトマズル',
+  'タニノフランケル':'Frankel',
   'モズアスコット':'Frankel',
   'ハービンジャー':'Dansili',
   'ファインニードル':'アドマイヤムーン',
@@ -47,11 +50,13 @@ export const sireToGrandsireMap: Record<string, string> = {
   'マクフィ':'Dubawi',
   'ベンバトル':'Dubawi',
   'Too Darn Hot':'Dubawi',
+  'ポエティックフレア':'Dawn Approach',
   'デクラレーションオブウォー':'War Front',
   'アメリカンペイトリオット':'War Front',
   'フォーウィールドライブ':'American Pharoah',
   'アジアエクスプレス':'ヘニーヒューズ',
   'カリフォルニアクローム':'Lucky Pulpit',
+  'ニューイヤーズデイ':'Street Cry',
   'Frosted':'Tapit',
   'ビーチパトロール':'Lemon Drop Kid',
   'Into Mischief':'Harlan\'s Holiday',
@@ -66,7 +71,7 @@ export const sireToGrandsireMap: Record<string, string> = {
   'エスポワールシチー':'ゴールドアリュール',
   'カジノドライヴ':'Mineshaft',
   'タリスマニック':'Medaglia d\'Oro',
-  'エフフォーリア':'エピファネイア',
+  'ブリックスアンドモルタル':'Giant\'s Causeway',
 }
 
 // ★ 父 → 父父 の自動入力を返す関数
@@ -103,6 +108,7 @@ export const horseNameStartsWithToOwnerMap: Record<string, string> = {
   "サトノ": "里見治",
   "ダノン": "ダノックス",
   "メイショウ": "松本好雄",
+  "ジーティー": "田畑利彦",
 }
 
 export function getAutoHorseNameStartsWithToOwner (
