@@ -1,4 +1,5 @@
-import type { RaceApiResponse, RaceEntryHorseInfoResponse, RegistRaceRequest, HorseBulkSearchResponse } from "../types/race";
+import type { RaceApiResponse, RaceEntryHorseInfoResponse, RegistRaceRequest, 
+    HorseBulkSearchResponse, BulkRaceEntryResult } from "../types/race";
 
 const RACES_API_PATH = '/api/races'
 
@@ -172,4 +173,15 @@ export const fetchHorsesByNames = async (
     }
 
     return response.json();
+}
+
+export async function bulkRegisterRaceEntries(raceId: number, horseIds: number[]): Promise<BulkRaceEntryResult> {
+    const response = await fetch("/api/race-entries/bulk-register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ raceId, horseIds }),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message ?? "一括登録に失敗しました。");
+    return data;
 }

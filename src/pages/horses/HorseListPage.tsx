@@ -1,3 +1,4 @@
+import { HorseRaceImportModal } from "./HorseRaceImportModal";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { searchHorses } from "../../services/horseService";
@@ -8,7 +9,7 @@ import {
   fetchUpcomingRaces,
   registRaceEntryApi,
 } from "../../api/raceApi";
-import type { Race } from "../../types/race";
+import type { UpcomingRace } from "../../types/race";
 import { formatHorseSexAge } from "../../utils/horseUtils";
 
 export function HorseListPage() {
@@ -19,10 +20,11 @@ export function HorseListPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [searched, setSearched] = useState(false);
+  const [isBulkOpen, setIsBulkOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedHorseId, setSelectedHorseId] = useState<number | null>(null);
   const [selectedHorseName, setSelectedHorseName] = useState("");
-  const [races, setRaces] = useState<Race[]>([]);
+  const [races, setRaces] = useState<UpcomingRace[]>([]);
   const [selectedRaceId, setSelectedRaceId] = useState<number | "">("");
   const [seletedEntryRaceId, setSelectedEntryRaceId] = useState<number | null>(
     null,
@@ -148,6 +150,13 @@ export function HorseListPage() {
       <div className="horse-list-page__header">
         <h1 className="horse-list-page__title">競走馬検索</h1>
         <div className="horse-list-page__header-actions">
+          <button
+            type="button"
+            className="horse-list-page__action-button"
+            onClick={() => setIsBulkOpen(true)}
+          >
+            出走予定馬一括登録
+          </button>
           <button
             type="button"
             className="horse-list-page__action-button"
@@ -278,6 +287,12 @@ export function HorseListPage() {
             )}
           </tbody>
         </table>
+      )}
+      {isBulkOpen && (
+        <HorseRaceImportModal
+          onClose={() => setIsBulkOpen(false)}
+          onRegistered={() => executeSearch(keyword, showRetired)}
+        />
       )}
       {isModalOpen && (
         <div

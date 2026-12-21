@@ -873,6 +873,47 @@ app.post("/api/horses/bulk-search", async (
     }
 })
 
+/** 出走予定馬一括登録API */
+app.post('/api/race-entries/bulk-register', async (req: Request, res: Response) => {
+    const { raceId, horseIds } = req.body ?? {};
+    if (!Number.isSafeInteger(raceId) || raceId <= 0 ||
+        !Array.isArray(horseIds) || horseIds.length === 0 ||
+        !horseIds.every((id: number) => Number.isSafeInteger(id) && id > 0)) {
+        return res.status(400).json({ message: '登録対象が不正です。' });
+    }
+    const ids = Array.from(new Set<number>(horseIds));
+    try {
+        // 1つのSQL文で検証・登録を行うため、途中失敗時は全件取り消される。
+        const result = await pool.query(`
+            WITH target_race AS (
+                SELECT race_id FROM t_race
+                WHERE race_id = $1
+                  AND race_date >= (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Tokyo')::date
+            ), valid_horses AS (
+                SELECT id FROM horse
+                WHERE id = ANY($2::int[]) AND COALESCE(del_flg, 0) = 0
+            ), inserted AS (
+                INSERT INTO t_race_entry (race_id, horse_id)
+                SELECT r.race_id, h.id FROM target_race r CROSS JOIN valid_horses h
+                WHERE (SELECT COUNT(*) FROM valid_horses) = cardinality($2::int[])
+                ON CONFLICT (race_id, horse_id) DO NOTHING
+                RETURNING horse_id
+            )
+            SELECT EXISTS(SELECT 1 FROM target_race) AS "validRace",
+                   (SELECT COUNT(*)::int FROM valid_horses) AS "validCount",
+                   (SELECT COUNT(*)::int FROM inserted) AS "insertedCount"
+        `, [raceId, ids]);
+        const row = result.rows[0];
+        if (!row.validRace || row.validCount !== ids.length) {
+            return res.status(400).json({ message: '開催予定レースまたは競走馬が無効です。' });
+        }
+        return res.json({ insertedCount: row.insertedCount, skippedCount: ids.length - row.insertedCount });
+    } catch (e) {
+        console.error(e);
+        return res.status(500).json({ message: '一括登録に失敗しました。' });
+    }
+})
+
 const PORT = 3000
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`)

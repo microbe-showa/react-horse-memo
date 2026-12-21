@@ -54,3 +54,6 @@ export interface HorseBulkSearchResponse {
     horseName: string;
     horseMemo: string | null;
 }
+
+export type UpcomingRace = Pick<Race, "raceId" | "raceName" | "raceDate">;
+export type BulkRaceEntryResult = { insertedCount: number; skippedCount: number };
