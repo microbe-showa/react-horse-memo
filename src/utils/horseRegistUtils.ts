@@ -44,6 +44,7 @@ export const sireToGrandsireMap: Record<string, string> = {
   'ファインニードル':'アドマイヤムーン',
   'ビッグアーサー':'サクラバクシンオー',
   'ミスターメロディ':'Scat Daddy',
+  'No Nay Never':'Scat Daddy',
   'ドレフォン':'Gio Ponti',
   'サトノクラウン':'Marju',
   'シスキン':'First Defence',
